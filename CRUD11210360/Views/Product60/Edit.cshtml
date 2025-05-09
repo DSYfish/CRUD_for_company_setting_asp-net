@@ -1,0 +1,59 @@
+﻿@model CRUD11210360.Models.Product60
+
+@{
+    ViewData["Title"] = "Edit";
+}
+
+<h1>編輯</h1>
+
+<h4>Product60</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Edit">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden"   asp-for="Id" />
+            <div class="form-group">
+                <label asp-for="pNum" class="control-label"></label>
+                <input asp-for="pNum" class="form-control" disabled />
+                <span asp-validation-for="pNum" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="pName" class="control-label"></label>
+                <input asp-for="pName" class="form-control" />
+                <span asp-validation-for="pName" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="pInprice" class="control-label"></label>
+                <input asp-for="pInprice" class="form-control" />
+                <span asp-validation-for="pInprice" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="pPrice" class="control-label"></label>
+                <input asp-for="pPrice" class="form-control" />
+                <span asp-validation-for="pPrice" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="pStore" class="control-label"></label>
+                <input asp-for="pStore" class="form-control" />
+                <span asp-validation-for="pStore" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="pImg" class="control-label" hidden></label>
+                <input asp-for="pImg"  class="form-control" hidden /><img src="~/img/@Model.pImg" />
+                <span asp-validation-for="pImg" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="儲存" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-action="Index">回到清單</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

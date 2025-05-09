@@ -1,0 +1,72 @@
+﻿@model IEnumerable<CRUD11210360.Models.Product60>
+
+@{
+    ViewData["Title"] = "Delete";
+}
+
+<table class="table text-center align-middle">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.pNum)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.pName)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.pInprice)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.pPrice)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.pStore)
+            </th>
+            <th>
+                成本
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.pImg)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.pNum)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.pName)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.pInprice)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.pPrice)
+            </td>
+            @{if (item.pStore <20){
+            <td class="pStore_low">           
+                @Html.DisplayFor(modelItem => item.pStore)
+            </td>
+           ; }
+            else{
+                <td>
+                    @Html.DisplayFor(modelItem =>item.pStore)
+                </td>
+            ;}}
+            <td>
+                @((int)item.pInprice*item.pStore)
+            </td>
+            <td>
+                <img src="~/img/@item.pImg">
+            </td>
+                <td>
+                    <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-danger">刪除</a>
+                </td>
+        </tr>
+        
+}
+    </tbody>
+</table>

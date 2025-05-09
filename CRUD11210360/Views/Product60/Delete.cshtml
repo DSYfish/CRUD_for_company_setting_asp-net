@@ -1,0 +1,57 @@
+﻿@model CRUD11210360.Models.Product60
+
+@{
+    ViewData["Title"] = "Delete";
+}
+
+<h1>刪除資料</h1>
+
+<h3>你確定要刪除這項資料嗎?</h3>
+<div>
+    <h4>Product60</h4>
+    <hr />
+    <dl class="row">
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.pNum)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.pNum)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.pName)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.pName)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.pInprice)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.pInprice)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.pPrice)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.pPrice)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.pStore)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.pStore)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.pImg)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.pImg)
+        </dd>
+    </dl>
+    
+    <form asp-action="Delete">
+        <input type="hidden" asp-for="Id" />
+        <input type="submit" value="Delete" class="btn btn-danger" /> |
+        <a asp-action="DeletePage">回到清單</a>
+    </form>
+</div>

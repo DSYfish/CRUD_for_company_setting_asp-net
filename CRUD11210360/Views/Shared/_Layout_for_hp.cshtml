@@ -1,0 +1,47 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - CRUD11210360</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/CRUD11210360.styles.css" asp-append-version="true" />
+</head>
+<body>
+    <header>
+        <div id="banner">
+            <div class="container-fluid p-5 text-white bgimg text-center">
+                <div>
+                <h1 class="header">致理響樂</h1>
+                <img style="width:150px;height:auto;right:10px;top:3%;position:absolute;" src="~/img/logo.png" />
+                <p style="font-size:30px;background-color:rgba(0,0,0,0.2);font-weight:bolder;width:fit-content;display:
+block;">感受音樂帶給人生的每個時刻</p>
+                </div>
+            </div>
+        </div>
+    <div class="row bg-secondary nav_all">
+        <a class="text-white list_for_nav" asp-area="" asp-controller="Product60" asp-action="homepage">首頁</a>
+        <a class=" text-white list_for_nav"asp-area="" asp-controller="Product60" asp-action="Index">產品清單</a>
+        <a class="text-white list_for_nav" asp-area="" asp-controller="Product60" asp-action="Create">新增</a>
+        <a class="text-white list_for_nav" asp-area="" asp-controller="Product60" asp-action="EditPage">修改</a>
+        <a class="text-white list_for_nav" asp-area="" asp-controller="Product60" asp-action="DeletePage">刪除</a>
+    </div>
+    </header>
+    <div class="container">
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer class="border-top footer text-muted bottom-0">
+        <div class="container">
+            220新北市板橋區文化路一段313號 &nbsp; 02 2257 6167
+        </div>
+    </footer>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

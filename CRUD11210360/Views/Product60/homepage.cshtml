@@ -1,0 +1,91 @@
+﻿@model IEnumerable<CRUD11210360.Models.Product60>
+
+@{
+    ViewData["Title"] = "HomePage";
+    Layout = "~/Views/Shared/_Layout_for_hp.cshtml";
+}
+<style>
+    *{
+        box-sizing:border-box;
+
+    }
+
+</style>
+<div id="p_start">
+    <h1>資二C <br />11210360<br /> 丁思瑜</h1>
+</div>
+<div class="menu">
+    <ul>
+    <li><a href="#p_start">介紹</a></li>
+    <li><a href="#select_item">精選商品</a></li>
+    <li><a href="#mic">麥克風</a></li>
+    <li><a href="#record">錄音介面</a></li>
+    </ul>
+</div>
+<div class="wrap">
+    <section id="select_item">
+        <h1>精選商品</h1>
+        <div class="box">
+            @foreach(var item in Model){
+            <div class="contain_box">
+                <div class="imgbox">
+                        <img src="~/img/@item.pImg" />
+                </div>
+                <div class="textbox">
+                    @item.pName
+                </div>
+            </div>
+             }
+        </div>
+    </section>
+    <section id="mic">
+        <h1>麥克風</h1>
+        <div class="box">
+            <div class="contain_box">
+                <div class="imgbox">
+                    <img src="~/img/Evo Sr1.png" />
+                </div>
+                <div class="textbox">
+                    Evo SR1
+                </div>
+                </div>
+                <div class="contain_box">
+                <div class="imgbox">
+                <img src="~/img/SM7dB.png" />
+            </div>
+            <div class="textbox">
+                SM7dB
+            </div>
+            </div>
+            <div class="contain_box">
+            <div class="imgbox">
+                <img src="~/img/Shure SM7B.png" />
+            </div>
+            <div class="textbox">
+                Shure SM7B
+            </div>
+            </div>
+        </div>
+    </section>
+    <section id="record">
+        <h1>錄音介面</h1>
+        <div class="box">
+            <div class="contain_box">
+                <div class="imgbox">
+                    <img src="~/img/Evo 4.png" />
+                </div>
+                <div class="textbox">
+                    Evo 4
+                </div>
+                </div>
+                <div class="contain_box">
+                <div class="imgbox">
+                    <img src="~/img/iD4.png" />
+                </div>
+                <div class="textbox">
+                    iD4
+                </div>
+                </div>
+        </div>
+    </section>
+</div>
